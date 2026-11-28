@@ -91,6 +91,12 @@ figcaption { font-size: 0.8rem; color: var(--dim); }
 .gallery .call { flex: 1.661 1 0; }
 .gallery .compact { flex: 0.708 1 0; }
 .gallery img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.gallery a { display: block; border-radius: 8px; cursor: zoom-in; }
+#viewer[open] { display: grid; place-items: center; box-sizing: border-box; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 24px; border: 0; background: none; cursor: zoom-out; animation: fade 0.24s var(--ease); }
+#viewer::backdrop { background: rgb(5 10 14 / 0.92); animation: fade 0.24s var(--ease); }
+#viewer img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+html:has(#viewer[open]) { overflow: hidden; }
+@keyframes fade { from { opacity: 0; } }
 .gallery figcaption { font-size: 0.95rem; color: var(--text-sub); }
 @media (max-width: 700px) { .gallery { flex-direction: column; gap: 32px; } .gallery figure { flex: none; } }
 
@@ -174,14 +180,15 @@ footer { color: var(--dim); font-size: 0.95rem; }
 
   <div class="gallery">
     <figure class="call">
-      <img src="img/call.webp" width="1990" height="1198" loading="lazy" decoding="async" alt="A call in Chickadee Chat: a shared game screen on the stage, four friends' tiles below it, the room list on the left and chat on the right.">
+      <a href="img/call.webp"><img src="img/call.webp" width="1990" height="1198" loading="lazy" decoding="async" alt="A call in Chickadee Chat: a shared game screen on the stage, four friends' tiles below it, the room list on the left and chat on the right."></a>
       <figcaption>Share your game while everyone talks and chats</figcaption>
     </figure>
     <figure class="compact">
-      <img src="img/compact.webp" width="850" height="1201" loading="lazy" decoding="async" alt="Chickadee Chat in a compact window: the Space's rooms and users beside the soundboard.">
+      <a href="img/compact.webp"><img src="img/compact.webp" width="850" height="1201" loading="lazy" decoding="async" alt="Chickadee Chat in a compact window: the Space's rooms and users beside the soundboard."></a>
       <figcaption>Rooms, friends and a soundboard</figcaption>
     </figure>
   </div>
+  <dialog id="viewer"><img alt=""></dialog>
 
   <section>
     <h2>How Chickadee works</h2>
@@ -211,6 +218,15 @@ fetch(FEED + 'latest.yml', { cache: 'no-store' })
     document.getElementById('meta').textContent = `${Math.round(size / 1048576)} MB · Windows 10 and 11`;
   })
   .catch(() => show('load-error'));
+
+const viewer = document.getElementById('viewer');
+document.querySelectorAll('.gallery a').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  viewer.firstElementChild.src = a.href;
+  viewer.firstElementChild.alt = a.firstElementChild.alt;
+  viewer.showModal();
+}));
+viewer.addEventListener('click', () => viewer.close());
 
 // The app's logo: pupils are mask holes on a circle around each eye, eased toward the cursor; the loop stops once settled.
 (() => {
