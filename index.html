@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src https://pub-58673297dc7149ee80049f93159ae0eb.r2.dev; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src https://pub-58673297dc7149ee80049f93159ae0eb.r2.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
@@ -85,6 +85,15 @@ figcaption { font-size: 0.8rem; color: var(--dim); }
 .ss .b { border: 1px solid #fff; padding: 2px 12px; }
 .ss .hl { outline: 2px solid var(--blaze); outline-offset: 3px; border-radius: 2px; }
 
+/* flex-grow = each shot's aspect ratio, so both render at the same height */
+.gallery { display: flex; gap: 8px; }
+.gallery figure { gap: 12px; }
+.gallery .call { flex: 1.661 1 0; }
+.gallery .compact { flex: 0.708 1 0; }
+.gallery img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.gallery figcaption { font-size: 0.95rem; color: var(--text-sub); }
+@media (max-width: 700px) { .gallery { flex-direction: column; gap: 32px; } .gallery figure { flex: none; } }
+
 h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 16px; }
 dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 8px; }
 dl div { background: var(--card); border-radius: var(--r-2); padding: 20px 24px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
@@ -161,6 +170,17 @@ footer { color: var(--dim); font-size: 0.95rem; }
         </li>
       </ol>
     </section>
+  </div>
+
+  <div class="gallery">
+    <figure class="call">
+      <img src="img/call.webp" width="1990" height="1198" loading="lazy" decoding="async" alt="A call in Chickadee Chat: a shared game screen on the stage, four friends' tiles below it, the room list on the left and chat on the right.">
+      <figcaption>Share your game while everyone talks and chats</figcaption>
+    </figure>
+    <figure class="compact">
+      <img src="img/compact.webp" width="850" height="1201" loading="lazy" decoding="async" alt="Chickadee Chat in a compact window: the Space's rooms and users beside the soundboard.">
+      <figcaption>Rooms, friends and a soundboard</figcaption>
+    </figure>
   </div>
 
   <section>
