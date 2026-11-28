@@ -179,12 +179,8 @@ const FEED = 'https://pub-58673297dc7149ee80049f93159ae0eb.r2.dev/';
 fetch(FEED + 'latest.yml', { cache: 'no-store' })
   .then((res) => (res.ok ? res.text() : Promise.reject(new Error(res.status))))
   .then((yml) => {
-    const [, path] = yml.match(/^path:\s*(\S+)/m);
     const [, version] = yml.match(/^version:\s*(\S+)/m);
     const [, size] = yml.match(/^\s+size:\s*(\d+)/m);
-    const link = document.getElementById('download');
-    link.href = new URL(path, FEED).href;
-    link.removeAttribute('aria-disabled');
     document.getElementById('meta').textContent = `Version ${version} · ${Math.round(size / 1048576)} MB · Windows 10 and 11`;
   })
   .catch(() => show('load-error'));
