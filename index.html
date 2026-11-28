@@ -58,21 +58,25 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.75rem); line-height: 0.98; font-weight: 
 .meta b { color: var(--text-sub); }
 .note { flex-basis: 100%; color: var(--text-sub); font-size: 0.95rem; }
 
-.steps-card { flex: 1 1 520px; min-width: 0; background: var(--card); border-radius: var(--r-2); padding: 8px; display: flex; flex-direction: column; gap: 8px; }
-.label { padding: 20px 20px 8px; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
-ol { list-style: none; margin: 0; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
-ol > li { counter-increment: step; background: var(--panel); border-radius: var(--r-1); padding: 20px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; }
-ol > li::before {
-  content: counter(step); grid-row: span 2; width: 40px; height: 40px; border-radius: var(--r-1);
-  display: grid; place-items: center; background: var(--blaze); color: var(--on-blaze); font-weight: 900; font-size: 1.125rem;
-}
-h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
-ol p { color: var(--text-sub); }
+.steps-card { flex: 1 1 520px; min-width: 0; align-self: center; background: var(--card); border-radius: var(--r-2); padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.label { padding: 12px 16px 4px; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+ol { list-style: none; margin: 0; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 2px; }
+ol > li { counter-increment: step; background: var(--panel); border-radius: var(--r-1); overflow: hidden; }
+.step { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 14px 16px; color: var(--text-sub); }
+.step::before { content: counter(step); font-weight: 900; color: var(--blaze-ink); }
+summary.step { list-style: none; cursor: pointer; }
+summary.step::-webkit-details-marker { display: none; }
+summary.step:hover { background-image: linear-gradient(rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.04)); }
+summary.step:focus-visible { outline-offset: -2px; }
+.chev { width: 16px; height: 16px; align-self: center; color: var(--dim); transition: transform 0.12s var(--ease); }
+details[open] .chev { transform: rotate(180deg); }
+.why { padding: 0 16px 0 48px; font-size: 0.95rem; color: var(--text-sub); }
 
-.shots { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px 16px 16px 48px; }
 @media (max-width: 600px) {
   main { padding: 48px 16px; }
-  .shots { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+  .why { padding-left: 16px; }
+  .shots { grid-template-columns: minmax(0, 1fr); padding-left: 16px; }
 }
 figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 figcaption { font-size: 0.8rem; color: var(--dim); }
@@ -143,13 +147,11 @@ footer { color: var(--dim); font-size: 0.95rem; }
     <section class="steps-card">
       <h2 class="label">Get in, in three steps</h2>
       <ol>
+        <li><p class="step"><span><b>Run the installer</b> · open the file you downloaded</span></p></li>
         <li>
-          <h3>Run the installer</h3>
-          <p>Open the file you downloaded.</p>
-        </li>
-        <li>
-          <h3>Windows may stop it</h3>
-          <p>Windows warns about apps that aren’t code-signed until it has seen them often, and Chickadee isn’t signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+          <details>
+          <summary class="step"><span><b>Windows may stop it</b> · click More info, then Run anyway</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="why">Windows warns about apps that aren’t code-signed until it has seen them often, and Chickadee isn’t signed yet.</p>
           <div class="shots" aria-hidden="true">
             <figure>
               <div class="ss">
@@ -169,11 +171,9 @@ footer { color: var(--dim); font-size: 0.95rem; }
               <figcaption>Then, click Run anyway</figcaption>
             </figure>
           </div>
+          </details>
         </li>
-        <li>
-          <h3>Join your friends</h3>
-          <p>Open Chickadee, pick a name, click the Space banner, choose <b>Join</b> and paste the invite code your friend sent you.</p>
-        </li>
+        <li><p class="step"><span><b>Join your friends</b> · pick a name, click the Space banner, choose Join and paste your invite code</span></p></li>
       </ol>
     </section>
   </div>
